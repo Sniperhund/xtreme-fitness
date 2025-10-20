@@ -9,12 +9,7 @@
 			Det bedste fitnesscenter — hvor styrke og sundhed vokser sammen.
 		</p>
 
-		<NuxtLink to="/prices">
-			<p>Tilmeld dig nu</p>
-			<div class="icon">
-				<Icon name="material-symbols:play-arrow-rounded" size="9" />
-			</div>
-		</NuxtLink>
+		<FancyButton to="/prices">Tilmeld dig nu</FancyButton>
 	</header>
 </template>
 
