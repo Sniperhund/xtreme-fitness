@@ -1,6 +1,16 @@
+import { fileURLToPath } from "node:url"
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 	compatibilityDate: "2025-07-15",
 	devtools: { enabled: true },
-	modules: ["@nuxtjs/tailwindcss"],
+	modules: [
+		"@nuxtjs/tailwindcss",
+		"@nuxt/fonts",
+		"@nuxt/image",
+		"@nuxt/icon",
+	],
+	alias: {
+		styles: fileURLToPath(new URL("./app/styles/", import.meta.url)),
+	},
 })

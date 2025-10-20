@@ -1,0 +1,26 @@
+@use "sass:math";
+@use "variables" as *;
+@use "colors" as *;
+
+@function calculateRem($size) {
+	@return math.div($size, 16px) * 1rem;
+}
+
+@mixin fontSize($size) {
+	font-size: $size;
+	font-size: calculateRem($size);
+}
+
+@mixin maxWidth($size: 0, $sidePadding: 20px) {
+	margin: 0 auto;
+	@if $sidePadding != 0 {
+		padding-left: $sidePadding;
+		padding-right: $sidePadding;
+	}
+
+	@if $size == 0 {
+		max-width: $max-width + ($sidePadding * 2);
+	} @else {
+		max-width: $size + ($sidePadding * 2);
+	}
+}
