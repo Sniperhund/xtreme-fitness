@@ -15,7 +15,7 @@ const props = defineProps<{ class?: string; iconClass?: string; to: string }>()
 @use "styles/import" as *;
 
 a {
-	display: flex;
+	display: inline-flex;
 	gap: 8px;
 	align-items: center;
 
@@ -37,6 +37,7 @@ a {
 		background: url("/headers/section_background.png") center / cover
 			no-repeat;
 		border-radius: 100px;
+		color: white;
 	}
 
 	/* Icon */
