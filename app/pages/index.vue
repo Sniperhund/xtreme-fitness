@@ -25,6 +25,9 @@ const aboutUsNumbers = [
 	<FrontPageExercises />
 	<FrontPageAboutUs :about-us-numbers="aboutUsNumbers" />
 	<FrontPageServices />
+	<FrontPageStatements />
+	<FrontPagePrices />
+	<FrontPageTeam />
 </template>
 
 <style lang="scss" scoped>

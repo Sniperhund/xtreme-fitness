@@ -32,7 +32,9 @@ const { data, status } = useApiFetch("/services")
 		</div>
 
 		<div class="btn-container">
-			<FancyButton to="/prices" class="btn">Tilmeld dig nu</FancyButton>
+			<FancyButton flip to="/prices" class="btn"
+				>Tilmeld dig nu</FancyButton
+			>
 		</div>
 	</section>
 </template>

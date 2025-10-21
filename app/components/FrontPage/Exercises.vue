@@ -12,7 +12,7 @@ const swiper = useSwiper(swiperContainerRef, { loop: true })
 
 		<ClientOnly>
 			<swiper-container ref="swiperContainerRef">
-				<swiper-slide v-for="(slide, i) in data.data" :key="i">
+				<swiper-slide v-for="slide in data.data" :key="slide._id">
 					<article class="exercise">
 						<nuxt-img :src="slide.image" />
 						<h3>{{ slide.title }}</h3>

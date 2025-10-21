@@ -1,9 +1,14 @@
 <script setup lang="ts">
-const props = defineProps<{ class?: string; iconClass?: string; to: string }>()
+const props = defineProps<{
+	class?: string
+	iconClass?: string
+	to: string
+	flip?: boolean
+}>()
 </script>
 
 <template>
-	<NuxtLink :to="props.to" :class="props.class">
+	<NuxtLink :to="props.to" :class="[props.class, { flipped: props.flip }]">
 		<p><slot /></p>
 		<div class="icon" :class="props.iconClass">
 			<Icon name="material-symbols:play-arrow-rounded" size="9" />
@@ -42,6 +47,17 @@ a {
 
 	/* Icon */
 	& span {
+	}
+}
+
+.flipped {
+	background: url("/headers/section_background.png") center / cover no-repeat;
+	color: white;
+	border: none;
+
+	.icon {
+		background: white;
+		color: $color-red;
 	}
 }
 </style>
