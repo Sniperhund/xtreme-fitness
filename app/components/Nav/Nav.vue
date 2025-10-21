@@ -5,7 +5,7 @@ const route = useRoute()
 
 watch(
 	() => route.fullPath,
-	() => (showMenu.value = false),
+	() => (showMenu.value = false)
 )
 </script>
 
@@ -51,6 +51,7 @@ nav {
 	align-items: center;
 
 	padding: 15px;
+	color: white;
 }
 
 .menu {

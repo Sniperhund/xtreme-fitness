@@ -11,16 +11,18 @@
 	font-size: calculateRem($size);
 }
 
-@mixin maxWidth($size: 0, $sidePadding: 20px) {
+$sidePadding: 20px;
+
+@mixin maxWidth($size: 0, $localSidePadding: 20px) {
 	margin: 0 auto;
-	@if $sidePadding != 0 {
-		padding-left: $sidePadding;
-		padding-right: $sidePadding;
+	@if $localSidePadding != 0 {
+		padding-left: $localSidePadding;
+		padding-right: $localSidePadding;
 	}
 
 	@if $size == 0 {
-		max-width: $max-width + ($sidePadding * 2);
+		max-width: $max-width + ($localSidePadding * 2);
 	} @else {
-		max-width: $size + ($sidePadding * 2);
+		max-width: $size + ($localSidePadding * 2);
 	}
 }

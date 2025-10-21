@@ -2,24 +2,43 @@
 const props = defineProps<{
 	class?: string
 	iconClass?: string
-	to: string
+	to?: string
 	flip?: boolean
+	type?: "submit" | "reset" | "button" | undefined
 }>()
+
+if (props.to == undefined && props.type == undefined)
+	throw new Error("FancyButton needs to be provided either to or type prop")
 </script>
 
 <template>
-	<NuxtLink :to="props.to" :class="[props.class, { flipped: props.flip }]">
+	<NuxtLink
+		:to="props.to"
+		class="btn"
+		:class="[props.class, { flipped: props.flip }]"
+		v-if="to"
+	>
 		<p><slot /></p>
 		<div class="icon" :class="props.iconClass">
 			<Icon name="material-symbols:play-arrow-rounded" size="9" />
 		</div>
 	</NuxtLink>
+	<button
+		class="btn"
+		:class="[props.class, { flipped: props.flip }]"
+		v-else-if="type"
+	>
+		<p><slot /></p>
+		<div class="icon" :class="props.iconClass">
+			<Icon name="material-symbols:play-arrow-rounded" size="9" />
+		</div>
+	</button>
 </template>
 
 <style lang="scss" scoped>
 @use "styles/import" as *;
 
-a {
+.btn {
 	display: inline-flex;
 	gap: 8px;
 	align-items: center;

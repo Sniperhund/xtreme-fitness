@@ -10,7 +10,10 @@ const { data, status } = useApiFetch("/services")
 			src="/headers/section_background.png"
 			class="gradient"
 			:style="{
-				height: `${(infoContainerRef?.offsetHeight || 0) + 60 /* 60 is the overlap for the first service */}px`,
+				height: `${
+					(infoContainerRef?.offsetHeight || 0) +
+					60 /* 60 is the overlap for the first service */
+				}px`,
 			}"
 		/>
 		<div class="info" ref="infoContainerRef">
@@ -93,7 +96,8 @@ const { data, status } = useApiFetch("/services")
 		flex-direction: column;
 		gap: 30px;
 		/* TODO: Make sidePadding a global variable */
-		padding: 55px - 20px; /* totalPaddingRequired (55px) - maxWidth's side padding (20px) */
+		padding: 0 55px - $sidePadding; /* totalPaddingRequired (55px) - maxWidth's side padding (20px) */
+		margin-bottom: 30px;
 	}
 
 	.service {

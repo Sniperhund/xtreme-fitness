@@ -28,6 +28,8 @@ const aboutUsNumbers = [
 	<FrontPageStatements />
 	<FrontPagePrices />
 	<FrontPageTeam />
+	<FrontPageContact />
+	<FrontPageBlog />
 </template>
 
 <style lang="scss" scoped>
