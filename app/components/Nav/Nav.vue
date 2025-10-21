@@ -3,9 +3,13 @@ const showMenu = useState("show-menu", () => false)
 
 const route = useRoute()
 
+const close = () => {
+	showMenu.value = false
+}
+
 watch(
 	() => route.fullPath,
-	() => (showMenu.value = false)
+	() => close()
 )
 </script>
 
@@ -25,13 +29,13 @@ watch(
 			name="material-symbols:close-rounded"
 			size="30"
 			class="close"
-			@click="showMenu = false"
+			@click="close"
 		/>
-		<li><NuxtLink to="/services">Tjenester</NuxtLink></li>
-		<li><NuxtLink to="/trainers">Trænere</NuxtLink></li>
-		<li><NuxtLink to="/prices">Priser</NuxtLink></li>
-		<li><NuxtLink to="/about-us">Om os</NuxtLink></li>
-		<li><NuxtLink to="/signin">Log ind</NuxtLink></li>
+		<li><NuxtLink to="/services" @click="close">Tjenester</NuxtLink></li>
+		<li><NuxtLink to="/trainers" @click="close">Trænere</NuxtLink></li>
+		<li><NuxtLink to="/prices" @click="close">Priser</NuxtLink></li>
+		<li><NuxtLink to="/about-us" @click="close">Om os</NuxtLink></li>
+		<li><NuxtLink to="/signin" @click="close">Log ind</NuxtLink></li>
 	</ul>
 </template>
 
@@ -43,6 +47,7 @@ nav,
 	position: absolute;
 	top: 0;
 	left: 0;
+	z-index: 5;
 }
 
 nav {

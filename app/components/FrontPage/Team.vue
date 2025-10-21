@@ -3,7 +3,7 @@ const { data, status } = useApiFetch("/employees")
 </script>
 
 <template>
-	<div class="team-container">
+	<div class="team-container" v-if="status == 'success'">
 		<section class="team">
 			<p class="caption">Trænere</p>
 			<h2>Vores hold af eksperter</h2>

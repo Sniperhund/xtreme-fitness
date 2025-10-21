@@ -4,7 +4,6 @@ const props = defineProps<{ src?: string; title: string }>()
 
 <template>
 	<header>
-		<Nav />
 		<nuxt-img :src="props.src" v-if="props.src" class="background" />
 		<div v-else class="background" />
 
@@ -40,11 +39,12 @@ header {
 	}
 
 	& h1 {
+		@include maxWidth;
 		text-align: center;
 		font-family: $font-teko;
 		@include fontSize(40px);
 		font-weight: 700;
-		line-height: 1.25;
+		line-height: 1;
 		letter-spacing: 1.6px;
 	}
 }

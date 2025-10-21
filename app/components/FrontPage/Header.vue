@@ -1,7 +1,5 @@
 <template>
 	<header>
-		<Nav />
-
 		<h1>Xtreme Fitness</h1>
 		<h2>Bliv stærk</h2>
 
