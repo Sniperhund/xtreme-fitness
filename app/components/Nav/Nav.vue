@@ -11,7 +11,9 @@ watch(
 
 <template>
 	<nav>
-		<nuxt-img src="/icons/logo.png" />
+		<NuxtLink to="/">
+			<nuxt-img src="/icons/logo.png" />
+		</NuxtLink>
 		<Icon
 			name="material-symbols:menu-rounded"
 			size="30"
