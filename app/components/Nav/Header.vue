@@ -46,6 +46,7 @@ header {
 		font-weight: 700;
 		line-height: 1;
 		letter-spacing: 1.6px;
+		text-transform: uppercase;
 	}
 }
 </style>
