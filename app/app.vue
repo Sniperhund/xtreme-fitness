@@ -1,9 +1,13 @@
+<script setup lang="ts">
+useSeoMeta({
+	title: "Xtreme Fitness",
+})
+</script>
+
 <template>
-	<div>
-		<Nav />
+	<NuxtLayout>
 		<NuxtPage />
-		<NavFooter />
-	</div>
+	</NuxtLayout>
 </template>
 
 <style lang="scss">
