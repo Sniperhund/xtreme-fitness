@@ -1,5 +1,8 @@
 <script setup lang="ts">
-const props = defineProps<{ type?: "button" | "link"; to?: string }>()
+const props = defineProps<{
+	type?: "button" | "link" | "submit"
+	to?: string
+}>()
 </script>
 
 <template>
@@ -11,7 +14,11 @@ const props = defineProps<{ type?: "button" | "link"; to?: string }>()
 	>
 		<slot />
 	</NuxtLink>
-	<button v-else class="button">
+	<button
+		v-else
+		class="button"
+		:type="props.type == 'submit' ? 'submit' : 'button'"
+	>
 		<slot />
 	</button>
 </template>

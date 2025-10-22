@@ -31,6 +31,17 @@ const edit = (item: any) => {
 	modalData.value = item
 	modalShown.value = true
 }
+
+const newItem = () => {
+	modalData.value = null
+	modalShown.value = true
+}
+
+const deleteItem = (item: any) => {
+	cfetch(`/blog/${item._id}`).then((res) => {
+		refresh()
+	})
+}
 </script>
 
 <template>
@@ -40,10 +51,16 @@ const edit = (item: any) => {
 				<AdminButton type="button" @click="edit(item)">
 					Edit
 				</AdminButton>
-				<AdminButton type="button">Delete</AdminButton>
+				<AdminButton type="button" @click="deleteItem(item)"
+					>Delete</AdminButton
+				>
 			</div>
 		</template>
 	</AdminTable>
+
+	<AdminButton @click="newItem()" class="!w-fit mt-4"
+		>New blog entry</AdminButton
+	>
 
 	<EditBlogModal
 		v-model:shown="modalShown"
