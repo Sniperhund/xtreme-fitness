@@ -66,6 +66,8 @@ const submit = (e: Event) => {
 
 	& img {
 		width: 100%;
+		max-width: 420px;
+		margin: 0 auto;
 	}
 
 	.caption {

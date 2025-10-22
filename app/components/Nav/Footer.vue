@@ -7,9 +7,15 @@
 				<p>Hos os handler træning om glæde, kvalitet og resultater</p>
 
 				<div class="social-media">
-					<div><Icon name="ri:facebook-fill" /></div>
-					<div><Icon name="ri:twitter-fill" /></div>
-					<div><Icon name="ri:instagram-fill" /></div>
+					<NuxtLink to="https://facebook.com">
+						<Icon name="ri:facebook-fill" />
+					</NuxtLink>
+					<NuxtLink to="https://x.com">
+						<Icon name="ri:twitter-fill" />
+					</NuxtLink>
+					<NuxtLink to="https://instagram.com">
+						<Icon name="ri:instagram-fill" />
+					</NuxtLink>
 				</div>
 			</div>
 
@@ -66,7 +72,7 @@ footer {
 
 			color: white;
 
-			& > div {
+			& > a {
 				display: flex;
 				justify-content: center;
 				align-items: center;

@@ -63,6 +63,9 @@ const { data, status } = useApiFetch("/employees")
 
 	padding: 25px;
 
+	max-width: 420px;
+	margin: 0 auto;
+
 	& img {
 		border-radius: 50%;
 		width: 100%;

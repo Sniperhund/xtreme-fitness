@@ -111,6 +111,8 @@ const swiper = useSwiper(swiperContainerRef, { loop: true })
 			font-weight: 300;
 			line-height: 1.66;
 			color: #777;
+			max-width: 400px;
+			margin: 0 auto;
 		}
 	}
 }

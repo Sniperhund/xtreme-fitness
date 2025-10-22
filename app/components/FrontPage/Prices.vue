@@ -80,7 +80,7 @@ const { data, status, error } = await useApiFetch("/subscriptions")
 			transform: translateX(-50%) translateY(50%);
 			z-index: 1;
 
-			width: 33%;
+			width: 128px;
 			aspect-ratio: 1 / 1;
 			border-radius: 50%;
 

@@ -79,6 +79,8 @@ const swiper = useSwiper(swiperContainerRef, { loop: true })
 
 .statement {
 	padding: 17px 50px;
+	max-width: 400px + (50px * 2);
+	margin: 0 auto;
 
 	.message {
 		position: relative;
@@ -132,6 +134,7 @@ const swiper = useSwiper(swiperContainerRef, { loop: true })
 
 .statements img {
 	padding: 0 50px;
+	margin: 0 auto;
 }
 
 .statements-container {

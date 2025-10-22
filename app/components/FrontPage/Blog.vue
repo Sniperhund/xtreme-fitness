@@ -85,7 +85,7 @@ const { data, status } = useApiFetch("/blogs", {
 			transform: translateX(-50%) translateY(50%);
 			z-index: 1;
 
-			width: 25%;
+			width: 115px;
 			aspect-ratio: 1 / 1;
 			border-radius: 50%;
 

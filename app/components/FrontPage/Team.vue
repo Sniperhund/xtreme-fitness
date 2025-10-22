@@ -17,9 +17,15 @@ const { data, status } = useApiFetch("/employees")
 					</div>
 
 					<div class="social-media">
-						<Icon name="entypo-social:facebook-with-circle" />
-						<Icon name="entypo-social:twitter-with-circle" />
-						<Icon name="entypo-social:instagram-with-circle" />
+						<NuxtLink to="https://facebook.com">
+							<Icon name="entypo-social:facebook-with-circle" />
+						</NuxtLink>
+						<NuxtLink to="https://x.com">
+							<Icon name="entypo-social:twitter-with-circle" />
+						</NuxtLink>
+						<NuxtLink to="https://instagram.com">
+							<Icon name="entypo-social:instagram-with-circle" />
+						</NuxtLink>
 					</div>
 				</article>
 			</div>
@@ -59,6 +65,9 @@ const { data, status } = useApiFetch("/employees")
 	gap: 35px;
 
 	padding: 25px;
+
+	max-width: 420px;
+	margin: 0 auto;
 
 	& img {
 		border-radius: 50%;

@@ -60,6 +60,8 @@ const props = defineProps<{
 
 	& img {
 		width: 100%;
+		max-width: 420px;
+		margin: 0 auto;
 		margin-bottom: 65px - 12px; /* totalGapRequired (65px) - flexGap (12px) */
 	}
 
@@ -85,6 +87,8 @@ const props = defineProps<{
 		@include fontSize(15px);
 		font-family: $font-ubuntu;
 		line-height: 1.66;
+		max-width: 420px;
+		margin: 0 auto;
 	}
 
 	.numbers {
