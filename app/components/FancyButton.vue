@@ -53,6 +53,10 @@ if (props.to == undefined && props.type == undefined)
 		font-weight: 500;
 	}
 
+	&:hover .icon {
+		scale: 1.1;
+	}
+
 	.icon {
 		display: flex;
 		justify-content: center;
@@ -62,6 +66,7 @@ if (props.to == undefined && props.type == undefined)
 			no-repeat;
 		border-radius: 100px;
 		color: white;
+		transition: scale 0.25s ease-in-out;
 	}
 
 	/* Icon */
