@@ -9,6 +9,7 @@ useSeoMeta({
 </script>
 
 <template>
+	<ToastContainer />
 	<div class="container">
 		<aside>
 			<h1>Admin</h1>

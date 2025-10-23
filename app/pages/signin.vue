@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const toast = useToast()
+
 const submit = (e: Event) => {
 	let data: any
 
@@ -7,9 +9,11 @@ const submit = (e: Event) => {
 			new FormData(event?.target as HTMLFormElement)
 		)
 	} catch {
-		// TODO: Add error message
+		toast.show("Der opstod en fejl, prøv igen")
 		return
 	}
+
+	toast.show("Du er nu logget ind")
 
 	return
 

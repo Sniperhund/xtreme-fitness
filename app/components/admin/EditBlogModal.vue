@@ -2,7 +2,9 @@
 const props = defineProps<{ shown: boolean; data: any }>()
 
 const data = computed(() => props.data ?? {}) // Laziness prevails
-const newEntry = computed(() => (props.data ? true : false))
+const newEntry = computed(() => (props.data == null ? false : false))
+
+const toast = useToast()
 
 const emit = defineEmits<{
 	(e: "update:shown", value: boolean): void
@@ -18,15 +20,28 @@ const submit = (e: Event) => {
 		cfetch("/blog", {
 			method: "PUT",
 			data: formData,
-		}).then((res) => {
-			emit("submit")
-			emit("update:shown", false)
 		})
+			.then((res) => {
+				toast.show(res.data.message)
+				emit("submit")
+				emit("update:shown", false)
+			})
+			.catch((res) => {
+				toast.show(res.response.data.message)
+			})
 	} else {
 		cfetch("/blog", {
 			method: "POST",
 			data: formData,
 		})
+			.then((res) => {
+				toast.show(res.data.message)
+				emit("submit")
+				emit("update:shown", false)
+			})
+			.catch((res) => {
+				toast.show(res.response.data.message)
+			})
 	}
 }
 </script>

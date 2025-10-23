@@ -1,5 +1,6 @@
 <template>
 	<div>
+		<ToastContainer />
 		<Nav />
 		<slot />
 		<NavFooter />

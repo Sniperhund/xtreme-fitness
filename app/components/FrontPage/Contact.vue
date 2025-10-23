@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const toast = useToast()
+
 const submit = (e: Event) => {
 	let data: any
 
@@ -7,20 +9,16 @@ const submit = (e: Event) => {
 			new FormData(event?.target as HTMLFormElement)
 		)
 	} catch {
-		// TODO: Add error message
+		toast.show("Der opstod en fejl, prøv igen")
 		return
 	}
 
-	try {
-		// TODO: Add confirmation message
-		cfetch("/message", {
-			method: "POST",
-			data,
-		})
-	} catch {
-		// TODO: Add error message
-		return
-	}
+	cfetch("/message", {
+		method: "POST",
+		data,
+	})
+		.then((res) => toast.show(res.data.message))
+		.catch((res) => toast.show(res.response.data.message))
 }
 </script>
 
