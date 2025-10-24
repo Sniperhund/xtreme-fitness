@@ -1,5 +1,25 @@
 <script setup lang="ts">
+const { pricePage } = defineProps<{ pricePage?: boolean }>()
+const auth = useAuth()
+const toast = useToast()
+
 const { data, status, error } = await useApiFetch("/subscriptions")
+
+const addSubscription = (id: string) => {
+	cfetch("/user", {
+		method: "PUT",
+		data: {
+			id: auth.user.value?._id,
+			subscription: id,
+		},
+	})
+		.then(() => {
+			toast.show("Du er nu tilføjet til dette abonnement")
+		})
+		.catch(async () => {
+			await navigateTo("/signin")
+		})
+}
 </script>
 
 <template>
@@ -27,7 +47,13 @@ const { data, status, error } = await useApiFetch("/subscriptions")
 					</li>
 				</ul>
 
-				<FancyButton flip to="/prices">Tilmeld dig nu</FancyButton>
+				<FancyButton
+					flip
+					:to="!pricePage ? '/prices' : undefined"
+					:type="pricePage ? 'button' : undefined"
+					@click="addSubscription(s._id)"
+					>Tilmeld dig nu</FancyButton
+				>
 			</article>
 		</div>
 	</section>

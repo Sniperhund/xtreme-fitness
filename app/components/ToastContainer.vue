@@ -35,6 +35,8 @@ const { admin } = defineProps<{ admin?: boolean }>()
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+
+	font-family: $font-ubuntu;
 }
 
 .toast {

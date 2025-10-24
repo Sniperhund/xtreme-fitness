@@ -1,5 +1,10 @@
 <script setup lang="ts">
+definePageMeta({
+	middleware: ["auth"],
+})
+
 const toast = useToast()
+const auth = useAuth()
 
 const submit = (e: Event) => {
 	let data: any
@@ -13,20 +18,9 @@ const submit = (e: Event) => {
 		return
 	}
 
-	toast.show("Du er nu logget ind")
-
-	return
-
-	try {
-		// TODO: Add confirmation message
-		cfetch("/message", {
-			method: "POST",
-			data,
-		})
-	} catch {
-		// TODO: Add error message
-		return
-	}
+	auth.signin(data.email, data.password)
+		.then(async () => await navigateTo("/my-page"))
+		.catch((msg) => toast.show(msg))
 }
 </script>
 
@@ -66,6 +60,7 @@ const submit = (e: Event) => {
 	& h2 {
 		@include fontSize(30px);
 		font-weight: 600;
+		margin-bottom: 50px;
 	}
 
 	& form {
