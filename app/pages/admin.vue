@@ -15,6 +15,10 @@ useSeoMeta({
 			<h1>Admin</h1>
 
 			<AdminButton type="link" to="/admin/blog">Blog</AdminButton>
+
+			<AdminButton type="link" to="/" class="mt-auto"
+				>Return to frontpage</AdminButton
+			>
 		</aside>
 		<div class="content">
 			<NuxtPage />
