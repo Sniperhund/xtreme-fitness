@@ -28,7 +28,7 @@ Jeg er rimelig tilfreds med SSR-implementationen og den generelle styling for mo
 ### Hvad var udfordrende?
 
 Jeg har kun haft et **stort** problem igennem development, som var Table-componenten på backoffice siden den automatisk laver det udfra data'et.<br>
-Udover det har det bare været at arbejdet med at style hele hjemmesiden, det var ikke rigtig udfordrende bare rigtig tidskrævende
+Udover det har det bare været at arbejdet med at style hele hjemmesiden, det var ikke rigtig udfordrende bare rigtig tidskrævende og fixe alle Nuxt's quirks
 
 ### Hvad ville du gøre anderledes?
 
@@ -61,7 +61,7 @@ Den indeholder:
 
 ## Tilvalgsopgaver
 
-Jeg har læst "Min side"
+Jeg har løst "Min side"
 
 ## Thirdparty modules
 
