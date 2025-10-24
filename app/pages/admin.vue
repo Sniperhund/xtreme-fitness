@@ -6,6 +6,13 @@ definePageMeta({
 useSeoMeta({
 	title: "Xtreme Fitness - Admin",
 })
+
+const auth = useAuth()
+
+const signout = async () => {
+	auth.signout()
+	await navigateTo("/signin")
+}
 </script>
 
 <template>
@@ -16,7 +23,10 @@ useSeoMeta({
 
 			<AdminButton type="link" to="/admin/blog">Blog</AdminButton>
 
-			<AdminButton type="link" to="/" class="mt-auto"
+			<AdminButton type="button" @click="signout" class="mt-auto"
+				>Sign out</AdminButton
+			>
+			<AdminButton type="button" @click="navigateTo('/')"
 				>Return to frontpage</AdminButton
 			>
 		</aside>

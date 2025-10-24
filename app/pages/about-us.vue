@@ -24,7 +24,6 @@ const numbers: { number: string; text: string }[] = [
 const isVideoPaused = ref<boolean>(true)
 
 const toggleVideo = () => {
-	console.log("Toggle video", videoRef.value?.paused)
 	if (videoRef.value?.paused) videoRef.value?.play()
 	else videoRef.value?.pause()
 	isVideoPaused.value = !isVideoPaused.value

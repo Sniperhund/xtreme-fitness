@@ -29,7 +29,7 @@ const fetchSubscription = () => {
 		})
 }
 
-const { data } = useApiFetch("/workouts")
+const { data, status } = useApiFetch("/workouts")
 
 watch(
 	auth.user,
@@ -93,7 +93,7 @@ const addWorkout = async (id: string) => {
 		<p class="caption">Oversigt</p>
 		<h2>Mine tilmeldinger</h2>
 
-		<table>
+		<table v-if="registrationStatus == 'success'">
 			<thead>
 				<tr>
 					<th>Hold</th>
@@ -122,7 +122,7 @@ const addWorkout = async (id: string) => {
 		<p class="caption">Kalender</p>
 		<h2>Holdtilmelding</h2>
 
-		<table>
+		<table v-if="subscriptionStatus == 'success' && status == 'success'">
 			<thead>
 				<tr>
 					<th>Hold</th>

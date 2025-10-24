@@ -2,6 +2,7 @@
 const showMenu = useState("show-menu", () => false)
 
 const route = useRoute()
+const auth = useAuth()
 
 const close = () => {
 	showMenu.value = false
@@ -11,6 +12,11 @@ watch(
 	() => route.fullPath,
 	() => close()
 )
+
+const signout = () => {
+	auth.signout()
+	close()
+}
 </script>
 
 <template>
@@ -35,7 +41,24 @@ watch(
 		<li><NuxtLink to="/trainers" @click="close">Trænere</NuxtLink></li>
 		<li><NuxtLink to="/prices" @click="close">Priser</NuxtLink></li>
 		<li><NuxtLink to="/about-us" @click="close">Om os</NuxtLink></li>
-		<li><NuxtLink to="/signin" @click="close">Log ind</NuxtLink></li>
+		<li>
+			<NuxtLink
+				to="/my-page"
+				@click="close"
+				v-if="auth.user.value?.role != 'admin' && auth.token.value"
+				>Min side</NuxtLink
+			>
+			<NuxtLink
+				to="/admin"
+				@click="close"
+				v-else-if="auth.user.value?.role == 'admin' && auth.token.value"
+				>Backoffice</NuxtLink
+			>
+			<NuxtLink to="/signin" @click="close" v-else>Log ind</NuxtLink>
+		</li>
+		<li v-if="auth.token.value" @click="signout">
+			<button class="signout">Log ud</button>
+		</li>
 	</ul>
 </template>
 
@@ -83,7 +106,8 @@ nav {
 		margin-bottom: 45px - 25px; /* totalGapRequired (45px) - flexGap (25px) */
 	}
 
-	& a {
+	& a,
+	.signout {
 		font-family: $font-ubuntu;
 		@include fontSize(23px);
 		font-weight: 500;
