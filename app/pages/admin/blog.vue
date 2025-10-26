@@ -38,7 +38,9 @@ const newItem = () => {
 }
 
 const deleteItem = (item: any) => {
-	cfetch(`/blog/${item._id}`).then((res) => {
+	cfetch(`/blog/${item._id}`, {
+		method: "DELETE",
+	}).then((res) => {
 		refresh()
 	})
 }
