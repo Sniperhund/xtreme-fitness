@@ -2,7 +2,7 @@
 const props = defineProps<{ shown: boolean; data: any }>()
 
 const data = computed(() => props.data ?? {}) // Laziness prevails
-const newEntry = computed(() => (props.data == null ? false : false))
+const newEntry = computed(() => (props.data == null ? true : false))
 
 const toast = useToast()
 
@@ -14,7 +14,7 @@ const emit = defineEmits<{
 const submit = (e: Event) => {
 	const formData = new FormData(e.target as HTMLFormElement)
 
-	if (!newEntry) {
+	if (!newEntry.value) {
 		formData.append("id", props.data._id)
 
 		cfetch("/blog", {
